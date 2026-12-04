@@ -1,0 +1,1188 @@
+.page {
+  display: grid;
+  grid-template-columns: var(--left-col) minmax(0, 1fr);
+  gap: var(--panel-gap);
+  height: 100%;
+  min-height: 0;
+  padding: var(--panel-gap);
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 20px 24px;
+  border-right: 1px solid var(--panel-divider);
+}
+
+.action {
+  position: relative;
+  flex: none;
+
+  h2 {
+    font-size: 44px;
+    font-family: var(--hero-font, var(--font));
+    font-size-adjust: var(--hero-adjust, none);
+    font-weight: var(--hero-weight);
+    text-shadow: var(--hero-glow, var(--text-glow, none));
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+
+  h1 {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-top: 2px;
+    font-size: clamp(56px, 8.8vh, 116px);
+    font-variant-numeric: tabular-nums;
+    font-family: var(--hero-font, var(--font));
+    font-size-adjust: var(--hero-adjust, none);
+    font-weight: var(--hero-weight);
+    text-shadow: var(--hero-glow, var(--text-glow, none));
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+
+    small {
+      color: var(--ink-2);
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+  }
+
+  p {
+    color: var(--ink-2);
+    font-size: 20px;
+  }
+
+  b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+}
+
+.vessel {
+  color: var(--ink) !important;
+  font-size: 22px !important;
+}
+
+.over {
+  color: var(--warn);
+}
+
+.alert {
+  color: var(--warn) !important;
+  font-weight: 600;
+}
+
+.abort h2 {
+  color: var(--crit);
+}
+
+.band {
+  display: grid;
+  grid-template-columns: auto 96px 96px;
+  align-items: center;
+  justify-content: start;
+  gap: 6px 12px;
+  color: var(--ink-2);
+  font-size: 18px;
+
+  input {
+    width: 100%;
+    padding: 6px 10px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: none;
+      margin: 0;
+    }
+  }
+}
+
+.steps {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  list-style: none;
+
+  button {
+    display: grid;
+    grid-template-columns: 30px 1fr auto;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    height: clamp(33px, 4.2vh, 50px);
+    padding: 0 14px 0 10px;
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    font-family: var(--font);
+    font-size: 21px;
+    text-align: left;
+
+    &:hover:not(:disabled) {
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    &:disabled {
+      cursor: default;
+    }
+
+    // The step's number, a tick once it is done, a pulse while it runs.
+    i {
+      display: grid;
+      place-items: center;
+      width: 30px;
+      height: 30px;
+      border: 1.5px solid var(--line-strong);
+      border-radius: 50%;
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    em {
+      font-size: 16px;
+      font-style: normal;
+      font-weight: 500;
+    }
+  }
+
+  .stepDone {
+    border-color: var(--ok);
+    color: var(--ok);
+    font-weight: 700;
+  }
+
+  .stepRunning {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--inverse-ink);
+    animation: running 1.2s ease-in-out infinite alternate;
+  }
+
+  .stepOn {
+    background-color: var(--inverse);
+    background-image: var(--gloss);
+    color: var(--inverse-ink);
+    font-weight: 600;
+
+    &:hover:not(:disabled) {
+      background-color: var(--inverse);
+      color: var(--inverse-ink);
+    }
+
+    i:not(.stepRunning, .stepDone) {
+      border-color: currentcolor;
+    }
+
+    .stepDone {
+      border-color: currentcolor;
+      color: inherit;
+    }
+  }
+}
+
+@keyframes running {
+  from {
+    box-shadow: 0 0 0 0 var(--accent-soft);
+  }
+
+  to {
+    box-shadow: 0 0 0 7px var(--accent-soft);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steps .stepRunning {
+    animation: none;
+  }
+}
+
+// Where the reading stands against the step's band.
+.gauge {
+  margin-top: 10px;
+}
+
+.gaugeTrack {
+  position: relative;
+  height: 12px;
+  border-radius: 99px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line);
+
+  i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+  }
+}
+
+.gaugeBand {
+  background: color-mix(in srgb, var(--ok) 38%, transparent);
+}
+
+.gaugeFill {
+  left: 0;
+  border-radius: 99px;
+  background: var(--ink);
+  opacity: 0.92;
+  transition: width 250ms linear;
+}
+
+.gaugeTick {
+  top: -5px !important;
+  bottom: -5px !important;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+
+.gaugeLabels {
+  position: relative;
+  height: 26px;
+  margin-top: 6px;
+  color: var(--ink-2);
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+
+  span {
+    position: absolute;
+    white-space: nowrap;
+  }
+}
+
+.gaugeLeft {
+  transform: translateX(-100%);
+  padding-right: 6px;
+}
+
+.gaugeRight {
+  padding-left: 6px;
+}
+
+// With one mark, keep its label inside the track's ends.
+.gaugeMid {
+  transform: translateX(-50%);
+}
+
+// Near an end the label leans inwards from its tick, inside the track.
+.gaugeStart {
+  transform: translateX(-12px);
+}
+
+.gaugeEnd {
+  transform: translateX(calc(-100% + 12px));
+}
+
+.trend {
+  min-height: 26px;
+  color: var(--ink) !important;
+  font-size: 18px !important;
+  font-variant-numeric: tabular-nums;
+}
+
+// Why the button below does nothing yet.
+.blocked {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--warn) 12%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 45%, transparent);
+  color: var(--ink) !important;
+  font-size: 17px !important;
+  line-height: 1.3;
+
+  svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--warn);
+  }
+}
+
+.bottom {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  height: 64px;
+  margin-top: auto;
+
+  > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+.note {
+  color: var(--crit);
+  font-size: 16px;
+}
+
+.quiet {
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+.stepValves {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.valveTable {
+  display: grid;
+  grid-template-columns: auto 1fr 1fr;
+  align-items: center;
+  gap: 8px 12px;
+  color: var(--ink-2);
+  font-size: 18px;
+
+  b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  strong {
+    color: var(--ink);
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+}
+
+.stepValve {
+  height: 40px;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius-sm);
+  background: var(--valve-fill);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 18px;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+
+.stepValveOpen {
+  border-color: var(--inverse);
+  background-color: var(--inverse);
+  background-image: var(--gloss);
+  color: var(--inverse-ink);
+  font-weight: 600;
+}
+
+// Doubled to outweigh the shared Button's own colours, hover included.
+.primary.primary,
+.primary.primary:hover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  height: 64px;
+  border: 0;
+  border-radius: var(--radius);
+  background-color: var(--inverse);
+  background-image: var(--gloss);
+  color: var(--inverse-ink);
+  font-family: var(--font);
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:disabled,
+  &[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+// Quieter than Abort, which is the one to find in a hurry.
+.stop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  height: 64px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 20px;
+  font-weight: 500;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.reset {
+  position: absolute;
+  top: 8px;
+  right: 0;
+  padding: 5px 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 16px;
+}
+
+.detail {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow-y: auto;
+
+  p {
+    color: var(--ink-2);
+    font-size: 18px;
+  }
+}
+
+.detailEnd {
+  justify-content: flex-end;
+}
+
+.boards {
+  position: absolute;
+  z-index: 1;
+  top: 12px;
+  left: 16px;
+  display: flex;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 16px;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 32px;
+    padding: 0 12px;
+    border-radius: 99px;
+    background: var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
+    white-space: nowrap;
+  }
+
+  i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--ok);
+  }
+
+  em {
+    font-style: normal;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.boardDown {
+  background: var(--crit-bg) !important;
+  box-shadow: none !important;
+  color: var(--crit-ink) !important;
+  font-weight: 600;
+
+  i {
+    background: var(--crit-ink) !important;
+    animation: running 0.9s ease-in-out infinite alternate;
+  }
+}
+
+.left,
+.right {
+  border-radius: var(--panel-radius);
+  background: var(--panel-bg);
+  backdrop-filter: var(--surface-blur);
+  box-shadow: var(--panel-shadow);
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.station {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 10px 16px 0;
+}
+
+
+.valveTools {
+  position: absolute;
+  z-index: 1;
+  top: 10px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+.toolRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toolButton {
+  padding: 6px 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 16px;
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.manual {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 8px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 18px;
+
+  i {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+}
+
+.manualOn {
+  border-color: var(--accent);
+
+  i {
+    background: var(--accent);
+  }
+}
+
+// One chart, or two side by side: each with its own scale, never two on one.
+.charts {
+  display: flex;
+  flex: 0 0 26%;
+  gap: 8px;
+  min-height: 150px;
+  padding: 8px 16px 8px 8px;
+  border-top: 1px solid var(--line);
+
+  > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+
+.heroWrap {
+  position: relative;
+  flex: none;
+}
+
+.goWord {
+  font-weight: 500 !important;
+}
+
+.abort .goWord {
+  color: var(--crit);
+}
+
+// Red, and held for two seconds: the one button that lights the motor.
+.fire.fire,
+.fire.fire:hover {
+  height: 64px;
+  border: 0;
+  border-radius: var(--radius);
+  background-color: var(--crit-bg);
+  background-image: var(--gloss);
+  color: var(--crit-ink);
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 20px;
+  font-weight: 700;
+
+  &:disabled,
+  &[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+}
+
+.fillNow {
+  display: flex;
+  gap: 24px;
+}
+
+.probes {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  list-style: none;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    height: 24px;
+    color: var(--ink-2);
+    font-size: 16px;
+  }
+
+  strong {
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+}
+
+.fillStats {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 10px 24px;
+}
+
+.flightStats {
+  display: grid;
+  flex: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+
+  span {
+    color: var(--ink-2);
+    font-size: 16px;
+  }
+
+  strong {
+    color: var(--ink);
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+}
+
+.scene {
+  position: relative;
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  min-height: 0;
+  padding: 44px 16px 12px;
+}
+
+.sceneRocket {
+  position: relative;
+  flex: 0 0 34%;
+  min-height: 0;
+}
+
+.sceneMap,
+.sceneWide {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+}
+
+.checks {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: min-content;
+  align-content: start;
+  gap: 10px 16px;
+  padding: 24px;
+  overflow-y: auto;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: 36px 190px 1fr auto;
+    align-items: center;
+    gap: 2px 0;
+    min-height: 64px;
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    font-size: 20px;
+  }
+
+  i {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  b {
+    font-weight: 500;
+  }
+
+  li > span {
+    color: var(--ink-2);
+    font-size: 18px;
+  }
+
+  // A row with a fix is two lines: the mark and the name sit centred on both.
+  li:has(em) > i,
+  li:has(em) > b {
+    grid-row: 1 / span 2;
+  }
+
+  // The fix itself, at the card's right edge.
+  .checkAction.checkAction {
+    grid-column: 4;
+    grid-row: 1;
+    height: 42px;
+    padding: 0 18px;
+    border: 1.5px solid currentcolor;
+    border-radius: 99px;
+    background: var(--inverse);
+    color: var(--inverse-ink);
+    cursor: pointer;
+    font-family: var(--font);
+    font-size: 17px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    &:disabled,
+    &[data-disabled] {
+      cursor: not-allowed;
+      opacity: 0.5;
+    }
+  }
+
+  // What to do about it, under what is wrong.
+  em {
+    grid-column: 3;
+    color: var(--ink);
+    font-size: 17px;
+    font-style: normal;
+  }
+}
+
+.ok i {
+  background: color-mix(in srgb, var(--ok) 18%, transparent);
+  color: var(--ok);
+}
+
+.warn {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--warn) 50%, transparent);
+
+  i {
+    background: var(--warn);
+    color: #1d1300;
+  }
+
+  // Doubled to outweigh the plain row's grey.
+  &#{&} > span {
+    color: var(--warn);
+    font-weight: 500;
+  }
+}
+
+.fail {
+  background: color-mix(in srgb, var(--crit) 10%, transparent) !important;
+  box-shadow: inset 0 0 0 1.5px var(--crit);
+
+  i {
+    background: var(--crit-bg);
+    color: var(--crit-ink);
+  }
+
+  // Doubled to outweigh the plain row's grey.
+  &#{&} > span {
+    color: var(--crit);
+    font-weight: 600;
+  }
+}
+
+// Not passing, for a reason that is some other row's: nothing to fix here.
+.waits {
+  color: var(--ink-2);
+
+  i {
+    background: var(--surface-2);
+    color: var(--ink-2);
+  }
+}
+
+.goOk {
+  color: var(--ok);
+}
+
+.result {
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.loss {
+  color: var(--crit);
+}
+
+.rise {
+  color: var(--warn);
+}
+
+.stable {
+  color: var(--ok);
+}
+
+.waiting {
+  color: var(--ink-2);
+}
+
+.sections {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  list-style: none;
+
+  li {
+    border-top: 1px solid var(--line);
+  }
+
+  button {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0 10px;
+    width: 100%;
+    padding: 5px 14px;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--font);
+    font-size: 16px;
+    text-align: left;
+  }
+
+  b {
+    font-size: 18px;
+    font-weight: 400;
+  }
+
+  em {
+    font-style: normal;
+  }
+
+  // The numbers carry the weight, not the names (Alex, 2026-11-09).
+  span {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .stepOn {
+    border-radius: var(--radius-sm);
+    background-color: var(--inverse);
+    background-image: var(--gloss);
+    color: var(--inverse-ink);
+  }
+}
+
+.closeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.handValve {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.nameInput {
+  min-width: 0;
+  padding: 0 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 18px;
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 8px;
+  overflow: hidden;
+  color: var(--ink-2);
+  font-size: 16px;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  td {
+    padding: 4px 8px 4px 0;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.historyHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  b {
+    color: var(--ink);
+    font-weight: 500;
+  }
+}
+
+// A short window: the step's inputs must stay in reach under the list.
+@media (max-height: 960px) {
+  .left {
+    gap: 8px;
+    padding: 14px 24px;
+  }
+
+  .action h2 {
+    font-size: 34px;
+  }
+
+  .steps button {
+    height: 33px;
+
+    i {
+      width: 26px;
+      height: 26px;
+    }
+  }
+
+  .gaugeLabels {
+    margin-top: 4px;
+  }
+
+  .trend {
+    min-height: 22px;
+  }
+}
+
+// What the step on screen needs, straight under its number: its band, or the
+// valves of a by-hand step. One height for all, so the list under it stays put.
+.stepPanel {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 8px;
+  height: 160px;
+  overflow-y: auto;
+
+  > p {
+    color: var(--ink-2);
+    font-size: 18px;
+  }
+}
+
+.params {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 14px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.paramRow {
+  display: grid;
+  grid-template-columns: 118px 1fr 1fr;
+  align-items: end;
+  gap: 12px;
+}
+
+.paramName {
+  align-self: center;
+  color: var(--ink-2);
+  font-size: 17px;
+}
+
+.paramHead {
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+.param {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+
+  > span:first-child {
+    color: var(--ink-2);
+    font-size: 16px;
+  }
+}
+
+.paramBox {
+  display: flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 12px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--valve-fill);
+
+  &:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 24px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    outline: none;
+    appearance: textfield;
+
+    &::-webkit-inner-spin-button,
+    &::-webkit-outer-spin-button {
+      appearance: none;
+      margin: 0;
+    }
+
+    &:disabled {
+      color: var(--ink);
+      opacity: 1;
+    }
+  }
+
+  b {
+    color: var(--ink-2);
+    font-size: 17px;
+    font-weight: 400;
+  }
+
+  // Running: the numbers it was started with, not a box to type in.
+  &:has(input:disabled) {
+    border-color: transparent;
+    background: transparent;
+    padding-left: 0;
+  }
+}
+
+.okLine {
+  color: var(--ok) !important;
+  font-weight: 600;
+}
+
+@media (max-height: 960px) {
+  .bottom,
+  .bottom > *,
+  .primary.primary,
+  .stop {
+    height: 54px;
+  }
+
+  .stepPanel {
+    height: 122px;
+
+    .stepValves {
+      margin-top: 0;
+    }
+  }
+
+  .params {
+    gap: 4px;
+    padding: 6px 12px 8px;
+  }
+
+  .paramBox {
+    height: 36px;
+
+    input {
+      font-size: 21px;
+    }
+  }
+
+  .action h1 {
+    font-size: 64px;
+  }
+
+  .gauge {
+    margin-top: 4px;
+  }
+}

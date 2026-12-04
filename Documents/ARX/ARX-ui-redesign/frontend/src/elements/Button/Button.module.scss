@@ -1,0 +1,98 @@
+// The console's buttons, from its tokens: pills with a thin line, a solid one
+// for the main action, red for the dangerous one. Text never under 16 px.
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1.5px solid transparent;
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+
+  svg {
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+
+  // Greyed, so a button that will do nothing does not look as if it would.
+  &:disabled,
+  &[data-disabled] {
+    cursor: not-allowed;
+    opacity: 0.45;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  &.sizeDefault {
+    padding: 10px 22px;
+  }
+
+  &.xs {
+    padding: 5px 14px;
+    font-size: 16px;
+  }
+
+  &.icon,
+  &.iconLg {
+    min-width: 40px;
+    min-height: 40px;
+    padding: 8px;
+  }
+
+  &.iconLg {
+    min-width: 48px;
+    min-height: 48px;
+  }
+
+  &.default {
+    background-color: var(--inverse);
+    background-image: var(--gloss);
+    color: var(--inverse-ink);
+    font-weight: 600;
+  }
+
+  &.outline {
+    border-color: var(--line-strong);
+
+    &:hover:not(:disabled, [data-disabled]) {
+      border-color: var(--ink);
+    }
+  }
+
+  &.ghost:hover:not(:disabled, [data-disabled]) {
+    background: var(--surface-2);
+  }
+
+  &.destructive {
+    background: var(--crit-bg);
+    color: var(--crit-ink);
+    font-weight: 600;
+  }
+
+  &.link {
+    padding: 6px 4px;
+    border-radius: 0;
+    color: var(--ink-2);
+
+    &:hover {
+      color: var(--ink);
+    }
+
+    &.active {
+      color: var(--ink);
+      box-shadow: inset 0 -2px 0 var(--ink);
+    }
+  }
+}

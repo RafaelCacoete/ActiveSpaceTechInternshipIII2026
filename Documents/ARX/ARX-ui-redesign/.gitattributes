@@ -1,0 +1,5 @@
+*.cmd eol=crlf
+*.ps1 eol=crlf
+# The macOS/Linux starters must stay LF even when checked out on Windows.
+*.sh eol=lf
+*.command eol=lf

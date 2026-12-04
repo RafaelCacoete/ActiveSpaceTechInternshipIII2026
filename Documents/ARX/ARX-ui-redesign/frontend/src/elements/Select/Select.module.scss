@@ -1,0 +1,92 @@
+.field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 16px;
+}
+
+.label {
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 8rem;
+  width: fit-content;
+  padding: 5px 10px 5px 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 99px;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--font);
+  font-size: 16px;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--ink);
+  }
+
+  .value[data-placeholder] {
+    color: var(--ink-2);
+  }
+
+  .icon {
+    display: flex;
+    color: var(--ink-2);
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+.positioner {
+  // Above drawers and the coach (the instructor drawer is 50).
+  z-index: 100;
+
+  .popup {
+    min-width: var(--anchor-width);
+    transition: transform 150ms, opacity 150ms;
+    outline: 0;
+    font-family: var(--font);
+
+    &[data-starting-style],
+    &[data-ending-style] {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+
+    .list {
+      max-height: var(--available-height);
+      overflow-y: auto;
+      padding: 6px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      box-shadow: 0 10px 30px rgb(0 0 0 / 35%);
+
+      .item {
+        padding: 6px 10px;
+        border-radius: 8px;
+        outline: 0;
+        color: var(--ink);
+        cursor: pointer;
+        font-size: 16px;
+
+        &[data-highlighted],
+        &:hover {
+          background: var(--inverse);
+          color: var(--inverse-ink);
+        }
+      }
+    }
+  }
+}

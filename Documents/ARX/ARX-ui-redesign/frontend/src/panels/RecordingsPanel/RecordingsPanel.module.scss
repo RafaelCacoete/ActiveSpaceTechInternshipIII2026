@@ -1,0 +1,102 @@
+.recordingsPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  min-height: 0;
+
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--ink-2);
+    font-size: 18px;
+  }
+
+  .list {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 6px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+
+    // The whole card loads the recording, so the whole card answers.
+    &:hover {
+      background: var(--surface);
+    }
+  }
+
+  // Lit when starred; lucide strokes the star, so it is filled as well.
+  .starred svg {
+    color: var(--warn);
+    fill: var(--warn);
+  }
+
+  .unstarred svg {
+    color: var(--ink-3);
+  }
+
+  // Along the bottom edge of the card being loaded.
+  .rowProgress {
+    position: absolute;
+    inset: auto 0 0;
+  }
+
+  .current {
+    border-color: var(--ink);
+    background: var(--surface-2);
+  }
+
+  .name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+    font-family: var(--font);
+    font-size: 16px;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  // A simulator's recording, so a training run is never taken for a test.
+  .sim {
+    margin-right: 8px;
+    color: var(--sim);
+    font-weight: 600;
+  }
+
+  .empty {
+    padding: 8px 0;
+    color: var(--ink-2);
+    font-size: 18px;
+    line-height: 1.4;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .imported {
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1.4;
+  }
+}

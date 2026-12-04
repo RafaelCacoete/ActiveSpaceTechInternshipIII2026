@@ -1,0 +1,9 @@
+# Written by ARX (stream/library.go) whenever a recording is starred or
+# unstarred: only the starred ones are committed. Do not edit by hand.
+*
+!.gitignore
+!stars.json
+!log_28_10_2026_163026_csv.arxlog
+!log_28_10_2026_163026_csv.notes.json
+!log_28_10_2026_184020_csv.arxlog
+!log_28_10_2026_184020_csv.notes.json

@@ -1,0 +1,51 @@
+services:
+  frontend:
+    build:
+      context: frontend
+      target: prod
+    ports:
+      - "3000:80"
+    profiles: ["prod"]
+
+  frontend-dev:
+    build:
+      context: frontend
+      target: dev
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    ports:
+      - "3000:3000"
+    environment:
+      - BACKEND_URL=${BACKEND_URL:-http://backend-dev:8080}
+    # run.sh / run.ps1 run the backend on the host and point BACKEND_URL at
+    # host.docker.internal. Docker Desktop defines that name; Docker Engine on
+    # Linux does not, and this maps it to the host there.
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    profiles: ["dev"]
+
+  frontend-test:
+    build:
+      context: frontend
+      target: test
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      # Node 25 has a localStorage of its own that shadows jsdom's and has no
+      # clear(); layout.test.ts fails 7 cases under it.
+      - NODE_OPTIONS=--no-experimental-webstorage
+    profiles: ["test"]
+
+  backend-dev:
+    build:
+      context: backend
+      target: dev
+    privileged: true
+    volumes:
+      - ./backend:/app
+      - /dev:/dev
+    ports:
+      - "8080:8080"
+    profiles: ["dev"]

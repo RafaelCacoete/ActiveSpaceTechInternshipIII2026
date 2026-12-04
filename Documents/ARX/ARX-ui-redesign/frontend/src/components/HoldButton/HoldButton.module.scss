@@ -1,0 +1,25 @@
+.holdButton {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  // Fills left to right while held; letting go snaps it back, which is the
+  // cancel made visible.
+  .fill {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: var(--hold-progress, 0%);
+    // The button's own ink, so the fill shows on any background: --accent-soft
+    // was the primary button's own hue (CRT: phosphor on phosphor) and could not
+    // be seen (Alex, 2026-11-26).
+    background-color: currentColor;
+    opacity: 0.3;
+  }
+
+  .label {
+    position: relative;
+  }
+}

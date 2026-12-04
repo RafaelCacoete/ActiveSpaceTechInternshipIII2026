@@ -1,0 +1,67 @@
+.roles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+// Four hydras on one row at 1920; they wrap before a select gets too narrow
+// to read.
+.boards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 16px;
+}
+
+.slot {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  align-items: center;
+  gap: 4px 12px;
+  padding: 4px 0;
+  font-size: 18px;
+
+  > span {
+    color: var(--ink-2);
+  }
+
+  > em {
+    grid-column: 2;
+    color: var(--warn);
+    font-size: 16px;
+    font-style: normal;
+  }
+}
+
+// A draft that differs from what cortex runs: marked, and says what it has.
+.changed select {
+  border-color: var(--warn);
+}
+
+.empty select {
+  color: var(--ink-3);
+}
+
+.health {
+  font-size: 16px;
+}
+
+.missing {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    padding: 6px 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 99px;
+    font-size: 18px;
+
+    span {
+      color: var(--ink-2);
+      font-size: 16px;
+    }
+  }
+}

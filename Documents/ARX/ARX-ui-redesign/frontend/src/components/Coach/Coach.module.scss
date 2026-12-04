@@ -1,0 +1,129 @@
+// Bottom right, over the charts: the left panel's buttons are what a lesson
+// asks for, so the card never covers them.
+.coach {
+  position: fixed;
+  z-index: 60;
+  right: 20px;
+  bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(620px, calc(100vw - 40px));
+  padding: 18px 20px;
+  border: 1.5px solid var(--sim);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 40%);
+  color: var(--ink);
+  font-family: var(--font);
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .chapter {
+    color: var(--sim);
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  h2 {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  p {
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.45;
+  }
+
+  .why,
+  .hint,
+  .warning {
+    padding-left: 12px;
+    border-left: 3px solid var(--accent);
+  }
+
+  .why {
+    color: var(--ink-2);
+  }
+
+  .hint {
+    border-left-color: var(--warn);
+  }
+
+  .warning {
+    border-left-color: var(--crit);
+    color: var(--crit);
+  }
+
+  .progress {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+
+    span {
+      flex: 1;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--line);
+
+      &.past {
+        background: var(--sim);
+      }
+
+      &.now {
+        background: var(--ink);
+      }
+    }
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .spacer {
+    flex: 1;
+  }
+
+  .waiting,
+  .clock {
+    color: var(--ink-2);
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.practice,
+.done {
+  border-color: var(--line-strong);
+}
+
+.spotlight {
+  position: fixed;
+  z-index: 55;
+  border: 2.5px solid var(--sim);
+  border-radius: 12px;
+  pointer-events: none;
+  animation: pulse 1.6s ease-in-out infinite;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--sim) 25%, transparent);
+}
+
+@keyframes pulse {
+  50% {
+    box-shadow: 0 0 0 9px color-mix(in srgb, var(--sim) 10%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight {
+    animation: none;
+  }
+}

@@ -1,0 +1,113 @@
+.controlLock {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+
+  .viewers {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--ink-2);
+    font-size: 16px;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  .toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 44px;
+    padding: 0 16px;
+    border: 1.5px solid transparent;
+    border-radius: 99px;
+    cursor: pointer;
+    font-family: var(--font);
+    font-size: 17px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    svg {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  // Watching: the one thing to do before anything else works.
+  .take {
+    background-color: var(--accent);
+    background-image: var(--gloss);
+    color: var(--inverse-ink);
+    font-weight: 600;
+  }
+
+  // This page can move valves: said, and quiet.
+  .has {
+    border-color: color-mix(in srgb, var(--ok) 55%, transparent);
+    background: color-mix(in srgb, var(--ok) 14%, transparent);
+    color: var(--ink);
+
+    svg {
+      color: var(--ok);
+    }
+  }
+
+  // Somebody else has it: not this page's to take, and not an error either.
+  .held {
+    border-color: color-mix(in srgb, var(--warn) 55%, transparent);
+    background: color-mix(in srgb, var(--warn) 12%, transparent);
+    color: var(--warn);
+  }
+
+  .prompt {
+    position: absolute;
+    z-index: 20;
+    top: calc(100% + 10px);
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 320px;
+    padding: 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    box-shadow: 0 12px 36px rgb(0 0 0 / 35%);
+
+    .label {
+      color: var(--ink-2);
+      font-size: 16px;
+    }
+
+    .input {
+      padding: 10px 12px;
+      border: 1.5px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--ink);
+      font-family: var(--font);
+      font-size: 18px;
+
+      &:focus {
+        border-color: var(--accent);
+        outline: none;
+      }
+    }
+
+    .note {
+      color: var(--warn);
+      font-size: 16px;
+      line-height: 1.35;
+    }
+
+    .error {
+      color: var(--crit);
+      font-size: 16px;
+      line-height: 1.35;
+    }
+  }
+}

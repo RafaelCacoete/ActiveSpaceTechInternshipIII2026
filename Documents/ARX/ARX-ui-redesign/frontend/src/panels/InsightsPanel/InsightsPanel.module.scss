@@ -1,0 +1,153 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  overflow-y: auto;
+  font-size: 18px;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+
+  button {
+    padding: 8px 0;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--ink-2);
+    cursor: pointer;
+    font-family: var(--font);
+    font-size: 18px;
+
+    &.active {
+      border-bottom-color: var(--ink);
+      color: var(--ink);
+    }
+  }
+}
+
+.caption {
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.reading {
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pick {
+  flex: 1;
+  min-width: 0;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 99px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 18px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+
+  th,
+  td {
+    padding: 6px 4px;
+    border-bottom: 1px solid var(--line);
+    text-align: right;
+  }
+
+  thead th {
+    color: var(--ink-2);
+    font-weight: 400;
+  }
+
+  tbody th {
+    font-weight: 400;
+    text-align: left;
+
+    small {
+      color: var(--ink-2);
+      font-size: 16px;
+    }
+  }
+}
+
+.metrics,
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  dt {
+    color: var(--ink-2);
+  }
+
+  dd {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+
+  small {
+    width: 100%;
+    color: var(--ink-2);
+    font-size: 16px;
+  }
+}
+
+.summary div {
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.scatter {
+  width: 100%;
+  height: 200px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+}
+
+.notes {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  span {
+    color: var(--sim);
+    font-variant-numeric: tabular-nums;
+  }
+}

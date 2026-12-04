@@ -1,0 +1,78 @@
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  user-select: none;
+
+  .strip {
+    position: relative;
+    height: 52px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    cursor: crosshair;
+  }
+
+  .phase {
+    position: absolute;
+    top: 0;
+    bottom: 10px;
+    overflow: hidden;
+    background: var(--surface);
+
+    &.odd {
+      background: var(--surface-2);
+    }
+
+    &:hover {
+      background: var(--accent-soft);
+    }
+
+    span {
+      display: block;
+      overflow: hidden;
+      padding: 4px 6px;
+      color: var(--ink);
+      font-size: 16px;
+      text-overflow: clip;
+      white-space: nowrap;
+    }
+  }
+
+  .command {
+    position: absolute;
+    top: 24px;
+    bottom: 10px;
+    width: 1px;
+    background: var(--accent);
+
+    &.nack {
+      width: 2px;
+      background: var(--crit);
+    }
+  }
+
+  .brush {
+    position: absolute;
+    bottom: 2px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--warn);
+    opacity: 0.85;
+  }
+
+  .dragging {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: var(--accent-soft);
+  }
+
+  .ticks {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--ink-2);
+    font-size: 16px;
+  }
+}

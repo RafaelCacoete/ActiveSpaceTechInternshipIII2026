@@ -1,0 +1,61 @@
+// The page's own rules, loaded once from main.tsx. The look is in
+// pages/console/tokens.scss.
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  isolation: isolate;
+  height: 100dvh;
+  background-color: var(--bg, #07101f);
+  color: var(--ink, #fff);
+  font-family: var(--font, system-ui, sans-serif);
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+// The CRT theme's glass (tokens.scss): phosphor glow on all text, and one
+// overlay with scanlines, a vignette and the tube's inner shadow. It never
+// takes a click. The refresh band rolls down slowly; reduced motion stops it.
+:root[data-theme='crt'] body {
+  text-shadow: var(--text-glow);
+}
+
+:root[data-theme='crt'] body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, transparent 0%, rgb(var(--phosphor) / 5%) 48%, rgb(var(--phosphor) / 8%) 50%, transparent 52%) 0 -100vh / 100% 100vh no-repeat,
+    repeating-linear-gradient(180deg, rgb(0 0 0 / 26%) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse 110% 100% at 50% 50%, transparent 62%, rgb(0 0 0 / 55%) 100%);
+  box-shadow: inset 0 0 90px rgb(0 0 0 / 65%);
+  animation: crt-refresh 9s linear infinite;
+}
+
+@keyframes crt-refresh {
+  to {
+    background-position: 0 200vh, 0 0, 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme='crt'] body::after {
+    animation: none;
+  }
+}

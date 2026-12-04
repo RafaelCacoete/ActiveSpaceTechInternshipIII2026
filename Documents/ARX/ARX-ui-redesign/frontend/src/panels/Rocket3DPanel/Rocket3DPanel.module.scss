@@ -1,0 +1,15 @@
+.rocket3DPanel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+// Says what the pose means, over the canvas and out of the way.
+.caption {
+  position: absolute;
+  bottom: 6px;
+  left: 8px;
+  color: var(--ink-2);
+  font-size: 16px;
+  pointer-events: none;
+}
